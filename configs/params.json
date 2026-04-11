@@ -1,0 +1,30 @@
+{
+  "data": {
+    "raw_csv": "data/raw/filtered_sensor_data.csv",
+    "labeled_csv": null,
+    "label_column": "label"
+  },
+  "preprocessing": {
+    "normalization": "minmax",
+    "window_size": 50,
+    "step_size": 25
+  },
+  "training": {
+    "seed": 42,
+    "train_on_normal_only": true,
+    "normal_label": 0,
+    "embedding_dim": 64,
+    "batch_size": 32,
+    "epochs": 30,
+    "learning_rate": 0.001
+  },
+  "evaluation": {
+    "threshold_strategy": "percentile",
+    "percentile": 95.0
+  },
+  "artifacts": {
+    "model_path": "artifacts/models/lstm_autoencoder.pth",
+    "history_path": "artifacts/metrics/train_history.json",
+    "metrics_path": "artifacts/metrics/evaluation_metrics.json"
+  }
+}

@@ -1,52 +1,56 @@
-import os
-import argparse
+"""Legacy preprocessing wrapper maintained for notebook compatibility."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Optional
+
 import numpy as np
 import pandas as pd
-from sklearn.preprocessing import MinMaxScaler
-from pathlib import Path
 
-# Default: look for data in project root /data directory
-DEFAULT_DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "filtered_sensor_data.csv"
+from src.data_loader import build_windows, load_dataframe, normalize_features
 
-def load_data(path=None):
-    """Load sensor data from csv file."""
-    path = path or DEFAULT_DATA_PATH
-    if not os.path.exists(path):
-        raise FileNotFoundError(f"Data file not found at {path}. See data/README.md for download instructions.")
-    df = pd.read_csv(path)
-    return df
+DEFAULT_DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "raw" / "filtered_sensor_data.csv"
 
-def normalize_data(df, method="minmax"):
-    """Normalize sensor values using MinMax or Z-score."""
-    if 'timestamp' in df.columns:
-        df = df.drop(columns=['timestamp'])
-    if method == "minmax":
-        scaler = MinMaxScaler()
-        scaled = scaler.fit_transform(df)
-    elif method == "zscore":
-        scaled = (df - df.mean()) / df.std()
-    else:
-        raise ValueError("Unsupported normalization method")
-    return scaled
 
-def segment_windows(data, window_size=50, step_size=25):
+def load_data(path: Optional[str] = None) -> pd.DataFrame:
+    """Load data using the legacy API.
+
+    Args:
+        path: Optional CSV path.
+
+    Returns:
+        Loaded dataframe.
     """
-    Segment time-series data using sliding window.
-    Returns shape: [num_windows, window_size, num_features]
+
+    return load_dataframe(path or DEFAULT_DATA_PATH)
+
+
+def normalize_data(df: pd.DataFrame, method: str = "minmax") -> np.ndarray:
+    """Normalize features using the legacy API.
+
+    Args:
+        df: Input dataframe.
+        method: minmax or zscore.
+
+    Returns:
+        Normalized features.
     """
-    windows = []
-    for start in range(0, len(data) - window_size + 1, step_size):
-        window = data[start:start + window_size]
-        windows.append(window)
-    return np.array(windows)
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Preprocess sensor data")
-    parser.add_argument("--data-path", type=str, default=None, help="Path to CSV data file")
-    args = parser.parse_args()
+    normalized, _ = normalize_features(df, method=method)
+    return normalized
 
-    df = load_data(args.data_path)
-    print(f"Loaded data shape: {df.shape}")
-    data_norm = normalize_data(df)
-    windows = segment_windows(data_norm)
-    print(f"Windowed data shape: {windows.shape}")
+
+def segment_windows(data: np.ndarray, window_size: int = 50, step_size: int = 25) -> np.ndarray:
+    """Build windows using the legacy API.
+
+    Args:
+        data: Input array.
+        window_size: Window length.
+        step_size: Shift between windows.
+
+    Returns:
+        Windowed array.
+    """
+
+    return build_windows(data, window_size=window_size, step_size=step_size)

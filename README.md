@@ -1,94 +1,106 @@
-# 🔍 Anomaly Detection Pipeline — LSTM Autoencoder on Multivariate Time-Series Data
+# Autoencoder Anomaly Detection for Autonomous Systems
 
-## Overview
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-An **end-to-end data pipeline** for detecting anomalies in multivariate sensor time-series data using an LSTM Autoencoder. This project demonstrates the full ML lifecycle: **data ingestion → preprocessing → feature engineering → model training → evaluation**, with a focus on clean, reproducible Python code.
+## Project Overview
 
-This pipeline was developed as a course project and processes approximately 5,000 rows of real sensor data through normalization, sliding-window segmentation, and deep learning-based reconstruction error analysis.
+This repository implements an end-to-end anomaly detection pipeline for autonomous system sensor streams using an LSTM autoencoder. The model learns to reconstruct normal temporal behavior and flags deviations using reconstruction error.
 
-## 🏗️ Pipeline Architecture
+The codebase is intentionally structured to be modular, reproducible, and easy to audit in both academic and industry settings.
 
-```
-Raw CSV Data → Data Ingestion (Pandas) → Normalization (MinMaxScaler)
-  → Sliding Window Segmentation (NumPy) → LSTM Autoencoder Training (PyTorch)
-    → Reconstruction Error Scoring → Threshold Optimization (ROC/Youden's J)
-      → Anomaly Classification → Evaluation (F1, Precision, Recall, ROC-AUC)
-```
+## Dataset
 
-## 🔧 Key Technical Skills Demonstrated
+The project expects multivariate time-series sensor data in CSV format under data/raw.
 
-| Skill Area | Implementation Details |
-|---|---|
-| **Data Preprocessing** | `Pandas` for CSV ingestion, column filtering, label separation; `scikit-learn MinMaxScaler` for feature normalization |
-| **Feature Engineering** | Custom sliding-window segmentation (configurable `window_size` and `step_size`) producing `[N, T, F]` tensors from flat dataframes |
-| **Deep Learning** | PyTorch LSTM Autoencoder with encoder-decoder architecture, MSE reconstruction loss, Adam optimizer |
-| **Evaluation & Metrics** | Confusion matrix, precision, recall, F1-score, ROC-AUC, Youden's J statistic for dynamic threshold selection |
-| **Pipeline Automation** | Modular Python scripts (`preprocessing.py`, `train.py`, `test.py`) callable sequentially from CLI |
+Optional supervised evaluation is supported when a binary label column is present.
 
-## 📂 Project Structure
+- Expected label column name: label
+- Typical workflow: train on normal windows, evaluate via percentile or ROC-derived threshold
 
-```
-├── src/
-│   ├── preprocessing.py   # Data loading, normalization, windowing
-│   ├── model.py           # LSTM Autoencoder (PyTorch nn.Module)
-│   ├── train.py           # Training loop with DataLoader
-│   ├── test.py            # Evaluation with sklearn metrics
-│   └── simulate_attack.py # Synthetic anomaly injection
+## Repository Structure
+
+```text
+autoencoder-anomaly-detection/
+├── artifacts/
+│   ├── metrics/
+│   │   └── .gitkeep
+│   └── models/
+│       └── .gitkeep
+├── configs/
+│   └── params.json
+├── data/
+│   ├── processed/
+│   │   └── .gitkeep
+│   └── raw/
+│       └── .gitkeep
 ├── notebooks/
-│   ├── preprocess.ipynb   # Interactive data exploration
-│   ├── train.ipynb        # Training with inline outputs
-│   └── test.ipynb         # Evaluation with plots
-├── requirements.txt
-└── README.md
+│   ├── 01_EDA.ipynb
+│   ├── 02_Training_Exploration.ipynb
+│   └── 03_Evaluation_Exploration.ipynb
+├── src/
+│   ├── data_loader.py
+│   ├── evaluate.py
+│   ├── model.py
+│   ├── train.py
+│   ├── utils.py
+│   └── preprocessing.py
+├── .gitignore
+├── main.py
+├── README.md
+└── requirements.txt
 ```
 
-## 🚀 How to Run
+## Quickstart
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/Lophiso/autoencoder-anomaly-detection.git
 cd autoencoder-anomaly-detection
 
-# 2. Create a virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate
 
-# 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Run the pipeline
-python src/preprocessing.py   # Step 1: Preprocess raw data
-python src/train.py           # Step 2: Train LSTM Autoencoder
-python src/simulate_attack.py # Step 3: (Optional) Inject synthetic anomalies
-python src/test.py            # Step 4: Evaluate and generate metrics
+# Place your dataset at data/raw/filtered_sensor_data.csv
+# Optional labeled dataset: data/raw/filtered_sensor_data_with_labels.csv
+
+# Run both training and evaluation
+python main.py --config configs/params.json
+
+# Run only training
+python main.py --config configs/params.json --train
+
+# Run only evaluation
+python main.py --config configs/params.json --evaluate
 ```
 
-## 📊 Data Preprocessing Details
+## Configuration
 
-The preprocessing module (`src/preprocessing.py`) handles:
+All paths and hyperparameters are centralized in configs/params.json:
 
-1. **CSV Ingestion**: Loads multivariate sensor data (16 columns, ~4,894 rows) via `pandas.read_csv()`
-2. **Column Filtering**: Drops non-numeric columns (e.g., timestamps) before normalization
-3. **MinMax Normalization**: Scales all features to `[0, 1]` range using `sklearn.preprocessing.MinMaxScaler` to prevent feature dominance
-4. **Sliding Window Segmentation**: Converts flat time-series into overlapping windows of shape `[num_windows, 50, num_features]` with configurable step size — a technique directly applicable to **chunking text data for LLM training**
+- Data paths and label column
+- Windowing and normalization settings
+- Training hyperparameters
+- Evaluation threshold strategy
+- Artifact output paths
 
-## 🤖 Model Architecture
+## Results
 
-- **Encoder**: LSTM layer (`n_features → 64`) compresses each window into a fixed-length embedding
-- **Decoder**: LSTM layer (`64 → n_features`) reconstructs the original sequence
-- **Anomaly Signal**: Windows with reconstruction error above a learned threshold are flagged as anomalous
+Add your final experiment outputs in this section.
 
-## 📈 Results
+- Placeholder: training loss curve image
+- Placeholder: ROC curve and ROC-AUC
+- Placeholder: precision, recall, F1, and confusion matrix
 
-- Dynamic threshold via ROC curve optimization (Youden's J statistic)
-- Evaluation metrics: Precision, Recall, F1-Score, ROC-AUC, Confusion Matrix
+Example placeholder:
 
-## 🛠️ Tech Stack
-
-`Python` · `PyTorch` · `Pandas` · `NumPy` · `scikit-learn` · `Matplotlib` · `Jupyter`
-
-## 👤 Author
-
-**Lophiso Feleke Shomoro**
-M.Sc. Internet and Multimedia Engineering
+```text
+![Loss Curve](docs/results/loss_curve.png)
+ROC-AUC: 0.91
+F1: 0.84
 ```
+
+## License
+
+MIT License

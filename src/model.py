@@ -1,42 +1,50 @@
+"""Model definitions for autoencoder-based anomaly detection."""
+
+from __future__ import annotations
+
 import torch
 import torch.nn as nn
 
+
 class LSTMAutoencoder(nn.Module):
-    def __init__(self, seq_len, n_features, embedding_dim=64):
-        super(LSTMAutoencoder, self).__init__()
+    """LSTM autoencoder for reconstructing multivariate time-series windows.
+
+    Args:
+        seq_len: Sequence length for each input window.
+        n_features: Number of sensor features at each timestep.
+        embedding_dim: Size of latent embedding produced by the encoder.
+    """
+
+    def __init__(self, seq_len: int, n_features: int, embedding_dim: int = 64) -> None:
+        super().__init__()
         self.seq_len = seq_len
         self.n_features = n_features
         self.embedding_dim = embedding_dim
 
-        # Encoder
         self.encoder = nn.LSTM(
             input_size=n_features,
             hidden_size=embedding_dim,
             num_layers=1,
-            batch_first=True
+            batch_first=True,
         )
-        # Decoder
         self.decoder = nn.LSTM(
             input_size=embedding_dim,
             hidden_size=n_features,
             num_layers=1,
-            batch_first=True
+            batch_first=True,
         )
 
-    def forward(self, x):
-        # x: [batch, seq_len, n_features]
-        _, (h_n, _) = self.encoder(x)
-        # Repeat embedding for each timestep in sequence
-        repeated_emb = h_n.repeat(self.seq_len, 1, 1).permute(1,0,2)
-        decoded, _ = self.decoder(repeated_emb)
-        return decoded
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Run a forward pass.
 
-if __name__ == "__main__":
-    # Test forward pass
-    seq_len, n_features = 50, 6
-    batch_size = 8
-    model = LSTMAutoencoder(seq_len, n_features)
-    x = torch.randn(batch_size, seq_len, n_features)
-    out = model(x)
-    print("Input shape:", x.shape)
-    print("Output shape:", out.shape)
+        Args:
+            x: Input tensor of shape [batch_size, seq_len, n_features].
+
+        Returns:
+            Reconstructed tensor with the same shape as the input.
+        """
+
+        _, (hidden_state, _) = self.encoder(x)
+        repeated_embedding = hidden_state.repeat(self.seq_len, 1, 1).permute(1, 0, 2)
+        decoded, _ = self.decoder(repeated_embedding)
+        return decoded
