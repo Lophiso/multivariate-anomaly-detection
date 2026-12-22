@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Multivariate Time-Series Anomaly Detection with LSTM Autoencoders"
+authors:
+  - family-names: "Feleke"
+    given-names: "Lophiso"
+    affiliation: "University of Genoa"
+    orcid: "https://orcid.org/0009-0002-3321-0832"
+repository-code: "https://github.com/Lophiso/multivariate-anomaly-detection"
+url: "https://lophiso.me"
+license: "MIT"
+version: "2.0.0"
+date-released: "2026-12-22"
+keywords:
+  - anomaly-detection
+  - time-series
+  - lstm-autoencoder
+  - pytorch
+  - reproducible-research

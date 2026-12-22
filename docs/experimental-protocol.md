@@ -1,6 +1,6 @@
-# Experimental Protocol
+# Evaluation Protocol
 
-This protocol governs all new experiments in `research-artifact-v2`. It was written prior to running new evaluations.
+This document summarizes the evaluation methodology used in the modernized pipeline (`research-artifact-v2`) to eliminate data leakage and ensure fair baseline comparison. It is a retrospective engineering documentation of the refactored code, not a preregistered study.
 
 ## Research Questions
 
@@ -42,7 +42,7 @@ This protocol governs all new experiments in `research-artifact-v2`. It was writ
 - Decision rule: `pred = (score >= threshold)` aligned with `roc_curve` threshold convention.
 - Threshold is locked before scoring `test`. Single-class or unlabeled splits return `None` for undefined metrics rather than raising or fabricating values.
 
-## Pre-Registered Evaluation Metrics
+## Evaluation Metrics
 
 - **Threshold-independent:** `auroc`, `average_precision` (labeled **AP**, distinct from trapezoidal PR-AUC).
 - **Threshold-dependent:** `precision`, `recall`, `f1`, `specificity`, `balanced_accuracy`, `confusion_matrix` (`[[TN, FP], [FN, TP]]`), `false_positives`, `prevalence`, `num_windows`.

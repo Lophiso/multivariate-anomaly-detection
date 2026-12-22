@@ -1,9 +1,9 @@
 {
-  "experiment_name": "default_recovered_telemetry",
+  "experiment_name": "default_synthetic_verification",
   "data": {
-    "kind": "recovered_unlabeled_telemetry",
-    "raw_csv": "data/raw/filtered_sensor_data.csv",
-    "labeled_csv": null,
+    "kind": "synthetic_smoke_and_verification",
+    "raw_csv": "data/raw/synthetic_telemetry.csv",
+    "labeled_csv": "data/raw/synthetic_telemetry.csv",
     "label_column": "label",
     "timestamp_column": "timestamp"
   },
@@ -24,8 +24,8 @@
     "normal_label": 0,
     "embedding_dim": 64,
     "batch_size": 32,
-    "epochs": 30,
-    "learning_rate": 0.001
+    "epochs": 25,
+    "learning_rate": 0.002
   },
   "evaluation": {
     "threshold_strategy": "val_percentile",
