@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
 import pandas as pd
@@ -13,7 +12,7 @@ from src.data_loader import build_windows, load_dataframe, normalize_features
 DEFAULT_DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "raw" / "filtered_sensor_data.csv"
 
 
-def load_data(path: Optional[str] = None) -> pd.DataFrame:
+def load_data(path: str | None = None) -> pd.DataFrame:
     """Load data using the legacy API.
 
     Args:

@@ -1,0 +1,39 @@
+{
+  "experiment_name": "recovered_unlabeled_telemetry_v2",
+  "data": {
+    "kind": "recovered_unlabeled_telemetry",
+    "raw_csv": "data/raw/filtered_sensor_data.csv",
+    "labeled_csv": null,
+    "label_column": "label",
+    "timestamp_column": "timestamp"
+  },
+  "split": {
+    "train_frac": 0.6,
+    "val_frac": 0.2,
+    "test_frac": 0.2
+  },
+  "preprocessing": {
+    "normalization": "minmax",
+    "window_size": 50,
+    "step_size": 25
+  },
+  "training": {
+    "seed": 42,
+    "seeds": [42, 43, 44, 45, 46],
+    "train_on_normal_only": false,
+    "normal_label": 0,
+    "embedding_dim": 64,
+    "batch_size": 32,
+    "epochs": 30,
+    "learning_rate": 0.001
+  },
+  "evaluation": {
+    "threshold_strategy": "val_percentile",
+    "percentile": 95.0
+  },
+  "artifacts": {
+    "model_path": "artifacts/models/lstm_autoencoder.pth",
+    "history_path": "artifacts/metrics/train_history.json",
+    "metrics_path": "artifacts/metrics/evaluation_metrics.json"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "num_rows": 3000,
+  "num_columns": 8,
+  "num_features": 6,
+  "feature_columns": [
+    "sensor_0",
+    "sensor_1",
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_5"
+  ],
+  "timestamp_column": "timestamp",
+  "label_column": "label",
+  "group_column": null,
+  "missing_values": 0,
+  "nonfinite_values": 0,
+  "duplicate_rows": 0,
+  "timestamp_min": 0.0,
+  "timestamp_max": 149.95000000000002,
+  "duration_s": 149.95000000000002,
+  "dt_min_s": 0.04999999999998295,
+  "dt_mean_s": 0.05,
+  "dt_max_s": 0.05000000000001137,
+  "duplicate_timestamps": 0,
+  "label_counts": {
+    "0": 2670,
+    "1": 330
+  },
+  "row_prevalence": 0.11
+}

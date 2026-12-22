@@ -1,0 +1,498 @@
+{
+  "zscore_l2": {
+    "runs": [
+      {
+        "threshold": 12.550275039672849,
+        "num_windows": 38,
+        "num_anomalies_predicted": 20,
+        "predicted_positive_rate": 0.5263157894736842,
+        "score_mean": 12.890634235582853,
+        "score_std": 2.951751719923896,
+        "score_min": 7.957796096801758,
+        "score_max": 18.08489990234375,
+        "score_p95": 17.215261745452878,
+        "model": "zscore_l2",
+        "seed": 0,
+        "threshold_calibration": {
+          "strategy": "val_percentile",
+          "calibration_partition": "val_unlabeled",
+          "percentile": 95.0,
+          "n_calibration_windows": 38,
+          "decision_rule": "score >= threshold"
+        },
+        "train_seconds": 0.0004044160000375996,
+        "inference_seconds": 8.381199995710631e-05,
+        "offline_windows_per_sec": 906791.3907184607,
+        "event_metrics": null,
+        "event_detection_rate": null,
+        "mean_detection_delay_samples": null
+      }
+    ],
+    "aggregate": {
+      "auroc": null,
+      "ap": null,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": null,
+      "balanced_accuracy": null,
+      "false_positives": null,
+      "num_anomalies_predicted": {
+        "mean": 20.0,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "predicted_positive_rate": {
+        "mean": 0.5263157894736842,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "score_mean": {
+        "mean": 12.890634235582853,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "score_p95": {
+        "mean": 17.215261745452878,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "event_detection_rate": null,
+      "mean_detection_delay_samples": null,
+      "train_seconds": {
+        "mean": 0.0004044160000375996,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "offline_windows_per_sec": {
+        "mean": 906791.3907184607,
+        "std": 0.0,
+        "n_seeds": 1
+      }
+    }
+  },
+  "pca_recon": {
+    "runs": [
+      {
+        "threshold": 0.062457312270998946,
+        "num_windows": 38,
+        "num_anomalies_predicted": 38,
+        "predicted_positive_rate": 1.0,
+        "score_mean": 0.3121180210850741,
+        "score_std": 0.18385594071689504,
+        "score_min": 0.07310688495635986,
+        "score_max": 0.6977922320365906,
+        "score_p95": 0.6411187142133712,
+        "model": "pca_recon",
+        "seed": 0,
+        "threshold_calibration": {
+          "strategy": "val_percentile",
+          "calibration_partition": "val_unlabeled",
+          "percentile": 95.0,
+          "n_calibration_windows": 38,
+          "decision_rule": "score >= threshold"
+        },
+        "train_seconds": 0.009873537999737891,
+        "inference_seconds": 0.0010504179999770713,
+        "offline_windows_per_sec": 72352.14933641555,
+        "event_metrics": null,
+        "event_detection_rate": null,
+        "mean_detection_delay_samples": null
+      }
+    ],
+    "aggregate": {
+      "auroc": null,
+      "ap": null,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": null,
+      "balanced_accuracy": null,
+      "false_positives": null,
+      "num_anomalies_predicted": {
+        "mean": 38.0,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "predicted_positive_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "score_mean": {
+        "mean": 0.3121180210850741,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "score_p95": {
+        "mean": 0.6411187142133712,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "event_detection_rate": null,
+      "mean_detection_delay_samples": null,
+      "train_seconds": {
+        "mean": 0.009873537999737891,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "offline_windows_per_sec": {
+        "mean": 72352.14933641555,
+        "std": 0.0,
+        "n_seeds": 1
+      }
+    }
+  },
+  "isolation_forest": {
+    "runs": [
+      {
+        "threshold": 0.16726288480599483,
+        "num_windows": 38,
+        "num_anomalies_predicted": 0,
+        "predicted_positive_rate": 0.0,
+        "score_mean": 0.11512797244332774,
+        "score_std": 0.010479570824609567,
+        "score_min": 0.09732052786016543,
+        "score_max": 0.13334083706991495,
+        "score_p95": 0.13185883052118028,
+        "model": "isolation_forest",
+        "seed": 42,
+        "threshold_calibration": {
+          "strategy": "val_percentile",
+          "calibration_partition": "val_unlabeled",
+          "percentile": 95.0,
+          "n_calibration_windows": 38,
+          "decision_rule": "score >= threshold"
+        },
+        "train_seconds": 0.1443568449999475,
+        "inference_seconds": 0.015224514000237832,
+        "offline_windows_per_sec": 4991.9491682173075,
+        "event_metrics": null,
+        "event_detection_rate": null,
+        "mean_detection_delay_samples": null
+      },
+      {
+        "threshold": 0.15817506023919273,
+        "num_windows": 38,
+        "num_anomalies_predicted": 0,
+        "predicted_positive_rate": 0.0,
+        "score_mean": 0.09861244782768055,
+        "score_std": 0.010669602830067624,
+        "score_min": 0.08264136535778854,
+        "score_max": 0.12030209221097965,
+        "score_p95": 0.11613030220398177,
+        "model": "isolation_forest",
+        "seed": 43,
+        "threshold_calibration": {
+          "strategy": "val_percentile",
+          "calibration_partition": "val_unlabeled",
+          "percentile": 95.0,
+          "n_calibration_windows": 38,
+          "decision_rule": "score >= threshold"
+        },
+        "train_seconds": 0.12114414100005888,
+        "inference_seconds": 0.014921508000043104,
+        "offline_windows_per_sec": 5093.318986243244,
+        "event_metrics": null,
+        "event_detection_rate": null,
+        "mean_detection_delay_samples": null
+      },
+      {
+        "threshold": 0.15725036816108537,
+        "num_windows": 38,
+        "num_anomalies_predicted": 0,
+        "predicted_positive_rate": 0.0,
+        "score_mean": 0.09990010866029282,
+        "score_std": 0.01075328208106791,
+        "score_min": 0.08001216417359946,
+        "score_max": 0.12152856908834186,
+        "score_p95": 0.11622261753417676,
+        "model": "isolation_forest",
+        "seed": 44,
+        "threshold_calibration": {
+          "strategy": "val_percentile",
+          "calibration_partition": "val_unlabeled",
+          "percentile": 95.0,
+          "n_calibration_windows": 38,
+          "decision_rule": "score >= threshold"
+        },
+        "train_seconds": 0.11807276000035927,
+        "inference_seconds": 0.015232151000418526,
+        "offline_windows_per_sec": 4989.4463361026155,
+        "event_metrics": null,
+        "event_detection_rate": null,
+        "mean_detection_delay_samples": null
+      },
+      {
+        "threshold": 0.16630765439634312,
+        "num_windows": 38,
+        "num_anomalies_predicted": 0,
+        "predicted_positive_rate": 0.0,
+        "score_mean": 0.10320690473920469,
+        "score_std": 0.010993646963995357,
+        "score_min": 0.08709667240463348,
+        "score_max": 0.13226594177054785,
+        "score_p95": 0.12342269843314563,
+        "model": "isolation_forest",
+        "seed": 45,
+        "threshold_calibration": {
+          "strategy": "val_percentile",
+          "calibration_partition": "val_unlabeled",
+          "percentile": 95.0,
+          "n_calibration_windows": 38,
+          "decision_rule": "score >= threshold"
+        },
+        "train_seconds": 0.11957767100011552,
+        "inference_seconds": 0.0151911090001704,
+        "offline_windows_per_sec": 5002.926382737923,
+        "event_metrics": null,
+        "event_detection_rate": null,
+        "mean_detection_delay_samples": null
+      },
+      {
+        "threshold": 0.1580323350184773,
+        "num_windows": 38,
+        "num_anomalies_predicted": 0,
+        "predicted_positive_rate": 0.0,
+        "score_mean": 0.09592081701627742,
+        "score_std": 0.013954670370727765,
+        "score_min": 0.06999604392652581,
+        "score_max": 0.12298239506410036,
+        "score_p95": 0.12038702316763972,
+        "model": "isolation_forest",
+        "seed": 46,
+        "threshold_calibration": {
+          "strategy": "val_percentile",
+          "calibration_partition": "val_unlabeled",
+          "percentile": 95.0,
+          "n_calibration_windows": 38,
+          "decision_rule": "score >= threshold"
+        },
+        "train_seconds": 0.11991227499993329,
+        "inference_seconds": 0.015005453999947349,
+        "offline_windows_per_sec": 5064.825096279437,
+        "event_metrics": null,
+        "event_detection_rate": null,
+        "mean_detection_delay_samples": null
+      }
+    ],
+    "aggregate": {
+      "auroc": null,
+      "ap": null,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": null,
+      "balanced_accuracy": null,
+      "false_positives": null,
+      "num_anomalies_predicted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n_seeds": 5
+      },
+      "predicted_positive_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n_seeds": 5
+      },
+      "score_mean": {
+        "mean": 0.10255365013735665,
+        "std": 0.007501819050364681,
+        "n_seeds": 5
+      },
+      "score_p95": {
+        "mean": 0.12160429437202484,
+        "std": 0.006497516640834574,
+        "n_seeds": 5
+      },
+      "event_detection_rate": null,
+      "mean_detection_delay_samples": null,
+      "train_seconds": {
+        "mean": 0.12461273840008288,
+        "std": 0.011091421129835913,
+        "n_seeds": 5
+      },
+      "offline_windows_per_sec": {
+        "mean": 5028.493193916105,
+        "std": 47.52939941073863,
+        "n_seeds": 5
+      }
+    }
+  },
+  "lstm_ae": {
+    "runs": [
+      {
+        "threshold": 0.23405692204833026,
+        "num_windows": 38,
+        "num_anomalies_predicted": 38,
+        "predicted_positive_rate": 1.0,
+        "score_mean": 0.5375471311180215,
+        "score_std": 0.21059658070956136,
+        "score_min": 0.2449982464313507,
+        "score_max": 0.9471302628517151,
+        "score_p95": 0.8906187772750854,
+        "model": "lstm_ae",
+        "seed": 42,
+        "threshold_calibration": {
+          "strategy": "val_percentile",
+          "calibration_partition": "val_unlabeled",
+          "percentile": 95.0,
+          "n_calibration_windows": 38,
+          "decision_rule": "score >= threshold"
+        },
+        "train_seconds": 0.7123590830001376,
+        "inference_seconds": 0.007186030999946524,
+        "offline_windows_per_sec": 10576.07460927535,
+        "event_metrics": null,
+        "event_detection_rate": null,
+        "mean_detection_delay_samples": null
+      },
+      {
+        "threshold": 0.28763164132833474,
+        "num_windows": 38,
+        "num_anomalies_predicted": 37,
+        "predicted_positive_rate": 0.9736842105263158,
+        "score_mean": 0.4944211213212264,
+        "score_std": 0.1542743299547896,
+        "score_min": 0.2860027253627777,
+        "score_max": 0.8044954538345337,
+        "score_p95": 0.7583544790744781,
+        "model": "lstm_ae",
+        "seed": 43,
+        "threshold_calibration": {
+          "strategy": "val_percentile",
+          "calibration_partition": "val_unlabeled",
+          "percentile": 95.0,
+          "n_calibration_windows": 38,
+          "decision_rule": "score >= threshold"
+        },
+        "train_seconds": 0.7805567350001184,
+        "inference_seconds": 0.006083431000206474,
+        "offline_windows_per_sec": 12492.950112760469,
+        "event_metrics": null,
+        "event_detection_rate": null,
+        "mean_detection_delay_samples": null
+      },
+      {
+        "threshold": 0.21452799513936038,
+        "num_windows": 38,
+        "num_anomalies_predicted": 38,
+        "predicted_positive_rate": 1.0,
+        "score_mean": 0.5152378466568495,
+        "score_std": 0.20947391311002928,
+        "score_min": 0.2263699173927307,
+        "score_max": 0.9262166619300842,
+        "score_p95": 0.8698667109012603,
+        "model": "lstm_ae",
+        "seed": 44,
+        "threshold_calibration": {
+          "strategy": "val_percentile",
+          "calibration_partition": "val_unlabeled",
+          "percentile": 95.0,
+          "n_calibration_windows": 38,
+          "decision_rule": "score >= threshold"
+        },
+        "train_seconds": 0.8442427220002173,
+        "inference_seconds": 0.00594579500011605,
+        "offline_windows_per_sec": 12782.142673690672,
+        "event_metrics": null,
+        "event_detection_rate": null,
+        "mean_detection_delay_samples": null
+      },
+      {
+        "threshold": 0.22885685861110683,
+        "num_windows": 38,
+        "num_anomalies_predicted": 38,
+        "predicted_positive_rate": 1.0,
+        "score_mean": 0.5323881722594562,
+        "score_std": 0.20866504022667523,
+        "score_min": 0.24161513149738312,
+        "score_max": 0.9428412318229675,
+        "score_p95": 0.8846148818731308,
+        "model": "lstm_ae",
+        "seed": 45,
+        "threshold_calibration": {
+          "strategy": "val_percentile",
+          "calibration_partition": "val_unlabeled",
+          "percentile": 95.0,
+          "n_calibration_windows": 38,
+          "decision_rule": "score >= threshold"
+        },
+        "train_seconds": 0.6950417379998726,
+        "inference_seconds": 0.005025048999868886,
+        "offline_windows_per_sec": 15124.23062978749,
+        "event_metrics": null,
+        "event_detection_rate": null,
+        "mean_detection_delay_samples": null
+      },
+      {
+        "threshold": 0.22937100455164905,
+        "num_windows": 38,
+        "num_anomalies_predicted": 38,
+        "predicted_positive_rate": 1.0,
+        "score_mean": 0.5330770400009657,
+        "score_std": 0.21072335092486275,
+        "score_min": 0.24124813079833984,
+        "score_max": 0.9447223544120789,
+        "score_p95": 0.8878578960895538,
+        "model": "lstm_ae",
+        "seed": 46,
+        "threshold_calibration": {
+          "strategy": "val_percentile",
+          "calibration_partition": "val_unlabeled",
+          "percentile": 95.0,
+          "n_calibration_windows": 38,
+          "decision_rule": "score >= threshold"
+        },
+        "train_seconds": 0.6983376550001594,
+        "inference_seconds": 0.005011659000047075,
+        "offline_windows_per_sec": 15164.639094416863,
+        "event_metrics": null,
+        "event_detection_rate": null,
+        "mean_detection_delay_samples": null
+      }
+    ],
+    "aggregate": {
+      "auroc": null,
+      "ap": null,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": null,
+      "balanced_accuracy": null,
+      "false_positives": null,
+      "num_anomalies_predicted": {
+        "mean": 37.8,
+        "std": 0.4472135954999579,
+        "n_seeds": 5
+      },
+      "predicted_positive_rate": {
+        "mean": 0.9947368421052631,
+        "std": 0.011768778828946249,
+        "n_seeds": 5
+      },
+      "score_mean": {
+        "mean": 0.5225342622713038,
+        "std": 0.017869123581041858,
+        "n_seeds": 5
+      },
+      "score_p95": {
+        "mean": 0.8582625490427018,
+        "std": 0.05642148202385003,
+        "n_seeds": 5
+      },
+      "event_detection_rate": null,
+      "mean_detection_delay_samples": null,
+      "train_seconds": {
+        "mean": 0.746107586600101,
+        "std": 0.06489587309499517,
+        "n_seeds": 5
+      },
+      "offline_windows_per_sec": {
+        "mean": 13228.007423986168,
+        "std": 1944.0972810804174,
+        "n_seeds": 5
+      }
+    }
+  }
+}

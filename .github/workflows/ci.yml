@@ -1,0 +1,33 @@
+name: CPU Smoke Tests
+
+on:
+  push:
+    branches: [main, research-artifact-v2]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -r requirements-core.txt pytest ruff
+
+      - name: Lint core source and tests
+        run: ruff check src scripts tests main.py --ignore E501
+
+      - name: Run unit and integration tests
+        run: pytest -q
+
+      - name: Run synthetic CPU smoke test
+        run: python scripts/smoke_test.py

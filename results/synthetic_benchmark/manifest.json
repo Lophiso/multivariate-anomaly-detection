@@ -1,0 +1,86 @@
+{
+  "experiment_name": "synthetic_labeled_benchmark_v2",
+  "data_kind": "synthetic_smoke_and_verification",
+  "dataset_sha256": "9e09ab05561a8fed40faed6befa427b234976934a5a194e8139cacb85c4c8f30",
+  "dataset_filename": "synthetic_telemetry.csv",
+  "split_hash": "fea2eb2704b694d662e25801d435237c5aa713f145e96ed490865bbc78338937",
+  "config_hash": "ff651c07990923ec73f5a7357744d97a4a2ca3b8fb1f6ac88a40e02f12e0c5ff",
+  "config": {
+    "experiment_name": "synthetic_labeled_benchmark_v2",
+    "data": {
+      "kind": "synthetic_smoke_and_verification",
+      "raw_csv": "data/raw/synthetic_telemetry.csv",
+      "labeled_csv": "data/raw/synthetic_telemetry.csv",
+      "label_column": "label",
+      "timestamp_column": "timestamp"
+    },
+    "split": {
+      "train_frac": 0.6,
+      "val_frac": 0.2,
+      "test_frac": 0.2
+    },
+    "preprocessing": {
+      "normalization": "minmax",
+      "window_size": 50,
+      "step_size": 25
+    },
+    "training": {
+      "seed": 42,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "train_on_normal_only": true,
+      "normal_label": 0,
+      "embedding_dim": 64,
+      "batch_size": 32,
+      "epochs": 25,
+      "learning_rate": 0.002
+    },
+    "evaluation": {
+      "threshold_strategy": "val_percentile",
+      "percentile": 95.0
+    },
+    "artifacts": {
+      "model_path": "artifacts/models/synthetic_lstm_autoencoder.pth",
+      "history_path": "artifacts/metrics/synthetic_train_history.json",
+      "metrics_path": "artifacts/metrics/synthetic_evaluation_metrics.json"
+    }
+  },
+  "git_commit": "9bd222b9506710a874139871a8ed94804306de33",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "device": "cpu",
+  "num_windows": {
+    "train": 71,
+    "val": 23,
+    "test": 23
+  },
+  "window_prevalence": {
+    "train": 0.0,
+    "val": 0.391304347826087,
+    "test": 0.5652173913043478
+  },
+  "total_runtime_seconds": 3.5241605619999063,
+  "environment": {
+    "timestamp_utc": "2026-12-22T07:11:08.116845+00:00",
+    "python_version": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "libraries": {
+      "torch": "2.16.0+cpu",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit_learn": "1.10.0",
+      "matplotlib": "3.11.2"
+    }
+  }
+}
